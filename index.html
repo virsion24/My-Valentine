@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hey Harry 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6f0;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 22px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 5px 0;
+    }
+
+    p {
+      margin: 8px 0 20px;
+      color: #555;
+    }
+
+    .buttons {
+      position: relative;
+      height: 110px;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 26px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: #fff;
+      left: 35px;
+    }
+
+    #no {
+      background: #e0e0e0;
+      right: 35px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <div class="emoji">🥺💖</div>
+    <h1>Hey Harry</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 🙄</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    let yesScale = 1;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".box").innerHTML = `
+        <div style="font-size:50px;">💘🥰💘</div>
+        <h1>Yaaay!</h1>
+        <p>Harry, you just made my day ❤️</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
